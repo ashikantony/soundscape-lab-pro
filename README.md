@@ -15,7 +15,9 @@
 [**Live demo**](https://ashikantony.github.io/soundscape-lab-pro/) ·
 [Getting started](#run-from-source) ·
 [Screenshots](#screenshots) ·
+[Deployments](#deployments) ·
 [Device builds](#device-builds) ·
+[About me](#about-me) ·
 [Project scope](#scope)
 
 </div>
@@ -98,3 +100,18 @@ The source archive excludes virtual environments, downloaded models, runtime bin
 ## Scope
 
 This is an independent studio implementation. It does not include proprietary voice catalogs, voice cloning, real-time cloud collaboration, commercial plugins, automatic vocal tuning, or AI stem separation. Features vary by browser and operating system. The project has no paid API dependency.
+
+## Deployments
+
+| Platform | Status | Link |
+| --- | --- | --- |
+| Web · GitHub Pages | Live | [Open Soundscape Lab Pro](https://ashikantony.github.io/soundscape-lab-pro/) |
+| Android · iOS · desktop | Source and build workflows | [Device build instructions](PLATFORMS.md) · [Actions](https://github.com/ashikantony/soundscape-lab-pro/actions/workflows/device-builds.yml) |
+
+The web studio deploys automatically when changes reach `main`. Kokoro speech requires a separately configured local backend. App store publication has not been verified.
+
+## About me
+
+I'm **Ashik Antony**, a developer interested in frontend and backend development, secure web applications, cryptography and AI.
+
+[GitHub profile](https://github.com/ashikantony) · [LinkedIn](https://www.linkedin.com/in/ashik-antony-a233a5201/)
