@@ -7,7 +7,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent if (HERE.parent / "web" / "index.html").is_file() else HERE
+WEB = ROOT / "web" if (ROOT / "web" / "index.html").is_file() else ROOT
 PORT = int(os.environ.get("PORT", "8080"))
 GROUPS = {
     "en-US": ("a", ["af_heart", "af_alloy", "af_aoede", "af_bella", "af_jessica",
@@ -130,7 +132,7 @@ class Handler(BaseHTTPRequestHandler):
                 {"id": v, "name": v, "language": lang} for v, (lang, _) in VOICE_MAP.items()
             ]})
         elif route in FILES:
-            file = ROOT / FILES[route]
+            file = WEB / FILES[route]
             self.send_data(200, MIME[file.suffix], file.read_bytes())
         else:
             self.send_json(404, {"error": "Not found"})

@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 
 here = Path(__file__).resolve().parent
-icon = Image.open(here.parent / "icon-512.png").convert("RGBA")
+icon = Image.open(here.parent / "web" / "icon-512.png").convert("RGBA")
 res = here / "android/app/src/main/res"
 ios = here / "ios/App/App/Assets.xcassets"
 

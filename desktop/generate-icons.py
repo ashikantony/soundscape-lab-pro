@@ -44,6 +44,6 @@ mask=Image.new("L",(size,size))
 ImageDraw.Draw(mask).rounded_rectangle((0,0,size-1,size-1),radius=int(size*17/64),fill=255)
 rounded=base.convert("RGBA");rounded.putalpha(mask)
 for n in (192,512):
-    rounded.resize((n,n),Image.Resampling.LANCZOS).save(root/f"icon-{n}.png")
+    rounded.resize((n,n),Image.Resampling.LANCZOS).save(root/"web"/f"icon-{n}.png")
 base.resize((512,512),Image.Resampling.LANCZOS).convert("RGBA").save(root/"store-listing/store-icon-512.png")
 

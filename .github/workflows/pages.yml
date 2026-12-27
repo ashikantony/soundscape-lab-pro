@@ -26,7 +26,7 @@ jobs:
       - name: Prepare static web app
         run: |
           mkdir _site
-          cp index.html style.css theme.css app.js voice.js audio-tools.js shell.js sw.js manifest.webmanifest icon.svg hero-art.svg icon-192.png icon-512.png studio-dsp.js _site/
+          cp web/* _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -8,4 +8,4 @@ assets = ["index.html", "style.css", "theme.css", "app.js", "voice.js", "audio-t
           "icon-192.png", "icon-512.png", "studio-dsp.js"]
 with zipfile.ZipFile(root / "SoundscapeLab-Studio-Web.zip", "w", zipfile.ZIP_DEFLATED) as archive:
     for name in assets:
-        archive.write(root / name, name)
+        archive.write(root / "web" / name, name)

@@ -11,6 +11,9 @@ prefix="SoundscapeLab-Studio/"
 assets=["index.html","style.css","theme.css","app.js","voice.js","audio-tools.js",
         "studio-dsp.js","shell.js","sw.js","manifest.webmanifest","icon.svg",
         "hero-art.svg","icon-192.png","icon-512.png","local-voice-server.py"]
+def asset_source(name):
+    return root / ("backend" if name == "local-voice-server.py" else "web") / name
+
 replacements={prefix+name for name in assets}
 replacements.add(prefix+"SoundscapeLab.exe")
 temporary=new.with_suffix(".tmp")
@@ -28,9 +31,9 @@ with zipfile.ZipFile(old) as src, old.open("rb") as raw, zipfile.ZipFile(tempora
             dst.fp.write(block);remaining-=len(block)
         dst.filelist.append(item);dst.NameToInfo[item.filename]=item
     dst.start_dir=dst.fp.tell()
-    for name in assets:dst.write(root/name,prefix+name)
+    for name in assets:dst.write(asset_source(name),prefix+name)
     dst.write(root/"dist/SoundscapeLab-Studio/SoundscapeLab.exe",prefix+"SoundscapeLab.exe")
 temporary.replace(new)
 print("Created",new)
 for name in assets:
-    shutil.copy2(root/name,root/"dist/SoundscapeLab-Studio"/name)
+    shutil.copy2(asset_source(name),root/"dist/SoundscapeLab-Studio"/name)

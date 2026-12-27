@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 spec = importlib.util.spec_from_file_location(
-    "voice_server", Path(__file__).resolve().parents[1] / "local-voice-server.py")
+    "voice_server", Path(__file__).resolve().parents[1] / "backend" / "local-voice-server.py")
 server = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(server)
 

@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check app.js && node --check voice.js && node --check audio-tools.js && node --check shell.js && node --check sw.js
+      - run: node --check web/app.js && node --check web/voice.js && node --check web/audio-tools.js && node --check web/shell.js && node --check web/sw.js
       - run: python -m unittest discover -s tests
       - run: npm ci --prefix mobile && npm run build --prefix mobile
       - run: node --test tests/studio-dsp.test.cjs

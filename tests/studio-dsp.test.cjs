@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const dsp = require("../studio-dsp.js");
+const dsp = require("../web/studio-dsp.js");
 const rate = 44100;
 const tone = Float32Array.from({length:rate},(_,i)=>.3*Math.sin(2*Math.PI*440*i/rate));
 test("FFT round trip",()=>{

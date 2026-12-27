@@ -23,12 +23,12 @@ class IdParser(HTMLParser):
 class StudioAssetTests(unittest.TestCase):
     def test_element_references(self):
         parser = IdParser()
-        parser.feed((ROOT / "index.html").read_text(encoding="utf-8-sig"))
+        parser.feed((ROOT / "web" / "index.html").read_text(encoding="utf-8-sig"))
         self.assertFalse(parser.duplicates)
         for filename in ("app.js", "voice.js", "audio-tools.js", "shell.js"):
-            source = (ROOT / filename).read_text(encoding="utf-8-sig")
+            source = (ROOT / "web" / filename).read_text(encoding="utf-8-sig")
             refs = set(re.findall(r'(?:\$|\bel)\("([A-Za-z][A-Za-z0-9]*)"\)', source))
             self.assertFalse(refs - parser.ids, f"{filename}: missing {refs - parser.ids}")
 
     def test_studio_script_in_page(self):
-        self.assertIn('src="audio-tools.js"', (ROOT / "index.html").read_text(encoding="utf-8-sig"))
+        self.assertIn('src="audio-tools.js"', (ROOT / "web" / "index.html").read_text(encoding="utf-8-sig"))

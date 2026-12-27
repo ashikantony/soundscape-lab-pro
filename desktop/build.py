@@ -49,7 +49,14 @@ def main():
         shutil.copytree(site, out / "runtime" / "Lib" / "site-packages", ignore=ignore)
     shutil.copytree(model, out / "models" / "Kokoro-82M", ignore=ignore)
     for name in ASSETS:
-        shutil.copy2(ROOT / name, out / name)
+        source = (ROOT / "web" / name)
+        if name == "local-voice-server.py":
+            source = ROOT / "backend" / name
+        elif name == "LICENSE":
+            source = ROOT / name
+        elif name == "THIRD-PARTY-NOTICES.md":
+            source = ROOT / "docs" / name
+        shutil.copy2(source, out / name)
     shutil.copy2(HERE / "desktop.py", out / "desktop.py")
     shutil.copy2(HERE / "PORTABLE-README.txt", out / "README.txt")
     subprocess.run([str(compiler), "/nologo", "/target:winexe", "/platform:x64",

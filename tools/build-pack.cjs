@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const vm = require("node:vm");
 const path = require("node:path");
-const source = fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
+const source = fs.readFileSync(path.join(__dirname,"..","web","app.js"),"utf8");
 const code = source.slice(0,source.indexOf("async function audition")) +
   source.slice(source.indexOf("function wav("),source.indexOf("async function exportMix"));
 const sandbox = vm.createContext({Blob,console});
@@ -15,7 +15,7 @@ const context = {
   }
 };
 async function build(){
-  const dir=path.join(__dirname,"starter-pack");
+  const dir=path.join(__dirname,"..","dist","starter-pack");
   fs.mkdirSync(dir,{recursive:true});
   for(const sound of sounds){
     sandbox.context=context;sandbox.sound=sound;

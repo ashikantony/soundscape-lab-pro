@@ -14,11 +14,11 @@ For visual editing of screens, evaluate WeWeb. It can build account and landing 
 
 1. Create a Cloudflare account and open Workers & Pages.
 2. Create a Pages project using Direct Upload, or follow the dashboard's current static-site deployment flow. Cloudflare recommends Workers Static Assets for new static sites.
-3. Upload `index.html`, `style.css` and `app.js` together, with index.html at the root. Deploy and open the HTTPS address.
+3. Upload the contents of the `web/` folder, with index.html at the deployment root. Deploy and open the HTTPS address.
 4. Test previews, adding and moving clips, playback, WAV export and session save/load on desktop and mobile.
 5. Buy a domain after testing. Attach it in the hosting dashboard and follow its DNS instructions.
 
-For Git-based deployment, connect a repository containing the three web files. No build command is needed.
+For Git-based deployment, use `web/` as the output directory. No build command is needed.
 
 ## Revenue
 

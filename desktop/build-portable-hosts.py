@@ -15,7 +15,7 @@ assets = ["index.html","style.css","theme.css","app.js","voice.js","audio-tools.
           "studio-dsp.js","shell.js","sw.js","manifest.webmanifest","icon.svg",
           "hero-art.svg","icon-192.png","icon-512.png"]
 for name in assets:
-    shutil.copy2(root / name, web / name)
+    shutil.copy2(root / "web" / name, web / name)
 out = root / "dist/portable-hosts"
 out.mkdir(parents=True, exist_ok=True)
 go = os.environ.get("GO_EXE", "go")
@@ -39,7 +39,7 @@ for system in ("darwin", "linux"):
             "Kokoro requires the separate Python desktop setup in PLATFORMS.md.\n"
             "These builds are unsigned and have not been tested on target hardware.\n",
             encoding="utf-8")
-        shutil.copy2(root / "PLATFORMS.md",folder / "PLATFORMS.md")
+        shutil.copy2(root / "docs" / "PLATFORMS.md",folder / "PLATFORMS.md")
         if system == "darwin":
             contents = folder / "Soundscape Lab.app/Contents"
             resources = contents / "Resources"

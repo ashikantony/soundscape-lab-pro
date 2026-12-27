@@ -17,7 +17,10 @@ os.environ["PORT"] = "18765"
 
 def main():
     import webview
-    spec = importlib.util.spec_from_file_location("voice_server", ROOT / "local-voice-server.py")
+    server_path = ROOT / "local-voice-server.py"
+    if not server_path.is_file():
+        server_path = ROOT.parent / "backend" / "local-voice-server.py"
+    spec = importlib.util.spec_from_file_location("voice_server", server_path)
     server_module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(server_module)
     server = ThreadingHTTPServer(("127.0.0.1", server_module.PORT), server_module.Handler)

@@ -3,18 +3,16 @@ from pathlib import Path
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
-files = ["index.html", "style.css", "theme.css", "app.js", "voice.js",
-         "audio-tools.js", "shell.js", "sw.js", "manifest.webmanifest", "icon.svg",
-         "hero-art.svg", "icon-192.png", "icon-512.png", "studio-dsp.js", "local-voice-server.py",
-         "requirements-voice.txt", "README.md", "PLATFORMS.md", "LICENSE",
-         "THIRD-PARTY-NOTICES.md", "BUSINESS-PLAN.md", ".gitignore", "build-pack.cjs"]
-excluded = {"node_modules", "www", "web", "__pycache__", "models", ".gradle", "build",
+files = ["README.md", "LICENSE", ".gitignore"]
+excluded = {"node_modules", "www", "__pycache__", "models", ".gradle", "build",
             "Pods", "symlinks", "public", "DerivedData", ".git"}
-for folder in ("desktop", "mobile", "tests", ".github", "store-listing", "docs"):
+for folder in ("web", "backend", "tools", "desktop", "mobile", "tests", ".github",
+               "store-listing", "docs", "downloads"):
     for path in (root / folder).rglob("*"):
         rel = path.relative_to(root)
-        if path.is_file() and not excluded.intersection(rel.parts) and path.suffix != ".pyc":
-            if path.name != "local.properties":
+        generated_host_web = rel.parts[:3] == ("desktop", "portable", "web")
+        if path.is_file() and not excluded.intersection(rel.parts) and not generated_host_web:
+            if path.name != "local.properties" and path.suffix != ".pyc":
                 files.append(str(rel))
 with zipfile.ZipFile(root / "SoundscapeLab-Studio-Source.zip", "w",
                      zipfile.ZIP_DEFLATED, compresslevel=6) as archive:

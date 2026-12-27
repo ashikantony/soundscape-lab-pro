@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon-512.png" width="88" alt="Soundscape Lab icon">
+<img src="web/icon-512.png" width="88" alt="Soundscape Lab icon">
 
 # Soundscape Lab Pro
 
@@ -44,6 +44,20 @@ The [live demo](https://ashikantony.github.io/soundscape-lab-pro/) runs in your 
 
 A local-first audio workspace for sound design, narration and multitrack production. The project includes a browser/PWA studio, a Windows desktop build with local Kokoro speech, Android and iOS source projects, and portable browser hosts for macOS and Linux.
 
+## Repository layout
+
+| Folder | Contents |
+| --- | --- |
+| [web](web/) | Browser studio and PWA assets |
+| [backend](backend/) | Local voice server and Python requirements |
+| [desktop](desktop/) | Desktop launchers and packaging |
+| [mobile](mobile/) | Android and iOS projects |
+| [docs](docs/) | Platform guides, screenshots and project documentation |
+| [downloads](downloads/) | Versioned platform download indexes |
+| [store-listing](store-listing/) | Store artwork and listing drafts |
+| [tools](tools/) | Utility scripts |
+| [tests](tests/) | Automated checks |
+
 ## Studio tools
 
 - Soundboard with synthesized effects, audio uploads, clip placement and WAV export.
@@ -61,33 +75,33 @@ Noise reduction uses the first 0.2 seconds of the selected audio as its noise pr
 
 ## Run from source
 
-For the web editor, serve the repository root over localhost:
+For the web editor, serve the web directory over localhost:
 
-    python -m http.server 8080
+    python -m http.server 8080 --directory web
 
 Open http://localhost:8080. For local Kokoro speech, follow the Python setup below and run the local server.
 
     python3.11 -m venv .venv
     # Activate the environment using your platform's activation command.
-    python -m pip install -r requirements-voice.txt pywebview
+    python -m pip install -r backend/requirements-voice.txt pywebview
     python -m pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
     python desktop/fetch-model.py
-    python local-voice-server.py
+    python backend/local-voice-server.py
 
 Kokoro requires PyTorch and pronunciation dependencies. Install an appropriate PyTorch build and eSpeak NG when required by your platform. Model downloads require internet access during setup.
 
 ## Device builds
 
-See [PLATFORMS.md](PLATFORMS.md) for build commands and limitations. The manual GitHub Actions workflow under **Actions → Device builds** builds an Android debug APK, an unsigned iOS simulator app, and macOS/Linux browser hosts. It requires a suitable Xcode runner. Signed iOS device releases require Apple signing credentials.
+See [PLATFORMS.md](docs/PLATFORMS.md) for build commands and limitations. The manual GitHub Actions workflow under **Actions → Device builds** builds an Android debug APK, an unsigned iOS simulator app, and macOS/Linux browser hosts. It requires a suitable Xcode runner. Signed iOS device releases require Apple signing credentials.
 
 The portable macOS and Linux hosts include the web editor and use device voices. The Python desktop launcher can provide local Kokoro on those platforms after dependency installation. Native mobile exports use the system share sheet. Test recording, speech and file exports on actual devices before release.
 
 ## Development checks
 
-    node --check app.js
-    node --check voice.js
-    node --check audio-tools.js
-    node --check studio-dsp.js
+    node --check web/app.js
+    node --check web/voice.js
+    node --check web/audio-tools.js
+    node --check web/studio-dsp.js
     node --test tests/studio-dsp.test.cjs
     python -m unittest discover -s tests
     npm ci --prefix mobile
@@ -95,7 +109,7 @@ The portable macOS and Linux hosts include the web editor and use device voices.
 
 ## Publishing
 
-The source archive excludes virtual environments, downloaded models, runtime binaries, build outputs and dependency caches. Publish the source files and the .github directory to GitHub. Keep large Windows bundles and device binaries as release assets. Review LICENSE and THIRD-PARTY-NOTICES.md before redistributing. BUSINESS-PLAN.md contains the initial monetization plan.
+The source archive excludes virtual environments, downloaded models, runtime binaries, build outputs and dependency caches. Publish the source files and the .github directory to GitHub. Keep large Windows bundles and device binaries as release assets. Review LICENSE and docs/THIRD-PARTY-NOTICES.md before redistributing. docs/BUSINESS-PLAN.md contains the initial monetization plan.
 
 ## Scope
 
@@ -106,7 +120,7 @@ This is an independent studio implementation. It does not include proprietary vo
 | Platform | Status | Link |
 | --- | --- | --- |
 | Web · GitHub Pages | Live | [Open Soundscape Lab Pro](https://ashikantony.github.io/soundscape-lab-pro/) |
-| Android · iOS · desktop | Source and build workflows | [Device build instructions](PLATFORMS.md) · [Actions](https://github.com/ashikantony/soundscape-lab-pro/actions/workflows/device-builds.yml) |
+| Android · iOS · desktop | Source and build workflows | [Device build instructions](docs/PLATFORMS.md) · [Actions](https://github.com/ashikantony/soundscape-lab-pro/actions/workflows/device-builds.yml) |
 
 The web studio deploys automatically when changes reach `main`. Kokoro speech requires a separately configured local backend. App store publication has not been verified.
 
@@ -115,7 +129,7 @@ The web studio deploys automatically when changes reach `main`. Kokoro speech re
 Download platform packages from [GitHub Releases](https://github.com/ashikantony/soundscape-lab-pro/releases).
 Browse the [v1.0.0 download folders](downloads/v1.0.0/README.md) for platform-specific links and installation notes.
 The v1.0.0 release includes Windows x64, macOS Intel and Apple silicon, Linux x64 and ARM64, an Android testing APK, a Google Play upload bundle, web files and source.
-See the release notes and [platform instructions](PLATFORMS.md) for installation and signing limitations.
+See the release notes and [platform instructions](docs/PLATFORMS.md) for installation and signing limitations.
 
 ## About me
 

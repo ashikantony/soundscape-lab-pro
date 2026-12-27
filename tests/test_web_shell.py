@@ -8,7 +8,7 @@ from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("voice_server", ROOT / "local-voice-server.py")
+spec = importlib.util.spec_from_file_location("voice_server", ROOT / "backend" / "local-voice-server.py")
 server_module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(server_module)
 
@@ -34,7 +34,7 @@ class WebShellTests(unittest.TestCase):
             with urlopen(f"{self.base}/{name}") as response:
                 self.assertEqual(response.status, 200)
                 self.assertTrue(response.read())
-        manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT / "web" / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual(manifest["display"], "standalone")
 
     def test_cross_origin_blocked(self):
