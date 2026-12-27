@@ -110,6 +110,12 @@ This is an independent studio implementation. It does not include proprietary vo
 
 The web studio deploys automatically when changes reach `main`. Kokoro speech requires a separately configured local backend. App store publication has not been verified.
 
+## Releases and downloads
+
+Download platform packages from [GitHub Releases](https://github.com/ashikantony/soundscape-lab-pro/releases).
+The v1.0.0 release includes Windows x64, macOS Intel and Apple silicon, Linux x64 and ARM64, an Android testing APK, a Google Play upload bundle, web files and source.
+See the release notes and [platform instructions](PLATFORMS.md) for installation and signing limitations.
+
 ## About me
 
 I'm **Ashik Antony**, a developer interested in frontend and backend development, secure web applications, cryptography and AI.

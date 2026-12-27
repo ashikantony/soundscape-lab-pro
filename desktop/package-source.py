@@ -10,7 +10,7 @@ files = ["index.html", "style.css", "theme.css", "app.js", "voice.js",
          "THIRD-PARTY-NOTICES.md", "BUSINESS-PLAN.md", ".gitignore", "build-pack.cjs"]
 excluded = {"node_modules", "www", "web", "__pycache__", "models", ".gradle", "build",
             "Pods", "symlinks", "public", "DerivedData", ".git"}
-for folder in ("desktop", "mobile", "tests", ".github", "store-listing"):
+for folder in ("desktop", "mobile", "tests", ".github", "store-listing", "docs"):
     for path in (root / folder).rglob("*"):
         rel = path.relative_to(root)
         if path.is_file() and not excluded.intersection(rel.parts) and path.suffix != ".pyc":
