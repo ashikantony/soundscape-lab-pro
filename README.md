@@ -1,4 +1,44 @@
-# Soundscape Lab Studio
+<div align="center">
+
+<img src="icon-512.png" width="88" alt="Soundscape Lab icon">
+
+# Soundscape Lab Pro
+
+**Create, edit and narrate in one local-first audio workspace.**
+
+[![Checks](https://github.com/ashikantony/soundscape-lab-pro/actions/workflows/checks.yml/badge.svg)](https://github.com/ashikantony/soundscape-lab-pro/actions/workflows/checks.yml)
+[![Web deployment](https://github.com/ashikantony/soundscape-lab-pro/actions/workflows/pages.yml/badge.svg)](https://github.com/ashikantony/soundscape-lab-pro/actions/workflows/pages.yml)
+![License](https://img.shields.io/badge/License-MIT-28a78b)
+![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Desktop%20%7C%20Mobile-5269cf)
+![Audio](https://img.shields.io/badge/Audio-Web%20Audio-835bd6)
+
+[**Live demo**](https://ashikantony.github.io/soundscape-lab-pro/) ·
+[Getting started](#run-from-source) ·
+[Screenshots](#screenshots) ·
+[Device builds](#device-builds) ·
+[Project scope](#scope)
+
+</div>
+
+## Screenshots
+
+| Workspace overview | Soundboard |
+| --- | --- |
+| [![Workspace overview](docs/screenshots/overview.png)](docs/screenshots/overview.png) | [![Soundboard](docs/screenshots/soundboard.png)](docs/screenshots/soundboard.png) |
+| **Production studio** | **Voice studio** |
+| [![Production studio](docs/screenshots/production.png)](docs/screenshots/production.png) | [![Voice studio](docs/screenshots/voice.png)](docs/screenshots/voice.png) |
+
+Screenshots show the Midnight theme. Open any image for a full-size view.
+
+## What's inside
+
+- **Soundboard** — layer synthesized effects and uploaded clips, then export WAV mixes.
+- **Production studio** — arrange tracks, edit waveforms, apply effects and build beats or synth patterns.
+- **Voice studio** — write multilingual narration with editable emotion tags and available voice presets.
+- **Local-first workspace** — save project files and use browser-local recovery.
+- **Themes** — Studio Light, Midnight and Retro Console.
+
+The [live demo](https://ashikantony.github.io/soundscape-lab-pro/) runs in your browser. Local Kokoro AI speech requires the separate backend described below. Device voices vary by operating system and browser.
 
 A local-first audio workspace for sound design, narration and multitrack production. The project includes a browser/PWA studio, a Windows desktop build with local Kokoro speech, Android and iOS source projects, and portable browser hosts for macOS and Linux.
 
