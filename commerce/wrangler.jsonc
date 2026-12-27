@@ -17,6 +17,7 @@
   "triggers": { "crons": ["17 3 * * *"] },
   "vars": {
     "APP_ORIGIN": "https://soundscape-lab-commerce.udio-based.workers.dev",
+    "GUMROAD_PACK_URL": "https://4916854068322.gumroad.com/l/vlrggm",
     "MAIL_FROM": "",
     "PACK_OBJECT": "creator-pack-v1.zip",
     "SUPPORT_EMAIL": "ashikantony23@gmail.com"
