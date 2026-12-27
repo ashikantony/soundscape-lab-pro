@@ -14,7 +14,7 @@
     const path=icons[el.dataset.icon];
     if(path)el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
   });
-  const titles={overview:"Overview",soundboard:"Soundboard",production:"Production studio",voice:"Voice studio"};
+  const titles={overview:"Overview",soundboard:"Soundboard",production:"Production studio",voice:"Voice studio",creator:"Creator plans"};
   function navigate(){
     const requested=location.hash.slice(1),view=Object.hasOwn(titles,requested)?requested:"overview";
     document.querySelectorAll("[data-view]").forEach(el=>el.hidden=el.dataset.view!==view);

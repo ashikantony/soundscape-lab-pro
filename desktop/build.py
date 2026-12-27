@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "desktop"
 ASSETS = ["index.html", "style.css", "app.js", "voice.js", "audio-tools.js",
           "theme.css", "shell.js", "icon.svg", "hero-art.svg", "manifest.webmanifest",
-          "sw.js", "icon-192.png", "icon-512.png", "studio-dsp.js",
+          "sw.js", "icon-192.png", "icon-512.png", "studio-dsp.js", "commerce.js", "login.html",
+          "preview-ui.wav", "preview-sweep.wav", "preview-impact.wav", "privacy.html", "terms.html",
           "local-voice-server.py", "LICENSE", "THIRD-PARTY-NOTICES.md"]
 
 

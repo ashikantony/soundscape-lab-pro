@@ -13,7 +13,8 @@ web = source / "web"
 web.mkdir(exist_ok=True)
 assets = ["index.html","style.css","theme.css","app.js","voice.js","audio-tools.js",
           "studio-dsp.js","shell.js","sw.js","manifest.webmanifest","icon.svg",
-          "hero-art.svg","icon-192.png","icon-512.png"]
+          "hero-art.svg","icon-192.png","icon-512.png","commerce.js","login.html",
+          "preview-ui.wav","preview-sweep.wav","preview-impact.wav","privacy.html","terms.html"]
 for name in assets:
     shutil.copy2(root / "web" / name, web / name)
 out = root / "dist/portable-hosts"

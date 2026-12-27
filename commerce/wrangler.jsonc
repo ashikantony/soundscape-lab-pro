@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "soundscape-lab-commerce",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "../web",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "soundscape-commerce",
+    "database_id": "31d490f0-b929-4b64-b555-a66e4e44083c",
+    "migrations_dir": "migrations"
+  }],
+  "triggers": { "crons": ["17 3 * * *"] },
+  "vars": {
+    "APP_ORIGIN": "https://soundscape-lab-commerce.udio-based.workers.dev",
+    "MAIL_FROM": "",
+    "PACK_OBJECT": "creator-pack-v1.zip",
+    "SUPPORT_EMAIL": "ashikantony23@gmail.com"
+  }
+}
+
+

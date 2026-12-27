@@ -1,0 +1,14 @@
+name: Check creator portal
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check public HTTPS endpoints
+        run: |
+          curl --fail --show-error --silent --location --retry 4 --max-time 30 https://soundscape-lab-commerce.udio-based.workers.dev/ -o /tmp/home.html
+          grep -q 'Creator plans' /tmp/home.html
+          curl --fail --show-error --silent --location --retry 4 --max-time 30 https://soundscape-lab-commerce.udio-based.workers.dev/api/commerce/config | jq -e 'has("auth") and has("prices")'

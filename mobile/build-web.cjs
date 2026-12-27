@@ -4,7 +4,8 @@ const root = path.resolve(__dirname, "..");
 const output = path.join(__dirname, "www");
 const assets = ["index.html", "style.css", "theme.css", "app.js", "voice.js",
   "audio-tools.js", "shell.js", "icon.svg", "hero-art.svg", "manifest.webmanifest",
-  "sw.js", "icon-192.png", "icon-512.png", "studio-dsp.js"];
+  "sw.js", "icon-192.png", "icon-512.png", "studio-dsp.js", "commerce.js", "login.html",
+  "preview-ui.wav", "preview-sweep.wav", "preview-impact.wav", "privacy.html", "terms.html"];
 fs.mkdirSync(output, {recursive: true});
 for (const file of assets) fs.copyFileSync(path.join(root, "web", file), path.join(output, file));
 require("esbuild").buildSync({entryPoints:[path.join(__dirname,"native-export.js")],

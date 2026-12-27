@@ -9,10 +9,11 @@
 <a href="#soundboard" data-nav="soundboard"><span data-icon="layers"></span>Soundboard</a>
 <a href="#production" data-nav="production"><span data-icon="sliders"></span>Production studio</a>
 <a href="#voice" data-nav="voice"><span data-icon="mic"></span>Voice studio</a>
+<a href="#creator" data-nav="creator"><span data-icon="layers"></span>Creator plans</a>
 </nav>
 <div class="rail-bottom"><div class="rail-label">APPEARANCE</div><label class="theme-picker"><span data-icon="palette"></span><span class="sr-only">Color theme</span><select id="themeSelect"><option value="studio">Studio light</option><option value="midnight">Midnight</option><option value="retro">Retro console</option></select></label><p>Local-first audio workspace</p><button id="privacyOpen">Privacy information</button></div>
 </aside>
-<dialog id="privacyDialog" aria-labelledby="privacyTitle"><h2 id="privacyTitle">Privacy information</h2><p>Soundscape Lab processes imported audio, recordings and projects on your device. Microphone access is requested when you choose Record mic.</p><p>Projects and recovery copies may be stored on your device. Exports are passed to the system share sheet only when you choose to export or share. Your chosen destination may have its own privacy policy.</p><p>Android speech uses installed offline system voices. This mobile build has no Soundscape account, advertising or analytics service. You can remove local projects and app data using your device’s storage controls.</p><button id="privacyClose">Close</button></dialog>
+<dialog id="privacyDialog" aria-labelledby="privacyTitle"><h2 id="privacyTitle">Privacy information</h2><p>Soundscape Lab processes imported audio, recordings and projects on your device. Microphone access is requested when you choose Record mic.</p><p>Projects and recovery copies may be stored on your device. Exports are passed to the system share sheet only when you choose to export or share. Your chosen destination may have its own privacy policy.</p><p>Android speech uses installed offline system voices. Optional creator services send account details, cloud projects and narration text to the configured service when you choose to use them. See privacy.html for details. You can remove local projects and app data using your device’s storage controls.</p><button id="privacyClose">Close</button></dialog>
 <div class="app-frame"><header class="topbar"><button id="railToggle" aria-label="Open navigation" aria-expanded="false"><span data-icon="menu"></span></button><div class="crumb"><span>Workspace</span><span class="crumb-divider">/</span><strong id="viewTitle">Overview</strong></div><span class="local-pill"><i></i> Studio ready</span></header>
 <main class="app-main"><section class="intro overview" data-view="overview">
 <div class="hero"><div class="hero-copy"><div class="hero-kicker"><span></span> CREATOR WORKSPACE</div><h1>Shape your sound.</h1><p>Produce, edit and narrate in one focused audio workspace.</p><a class="hero-action" href="#production">Open production studio <span data-icon="arrow"></span></a></div><img class="hero-art" src="hero-art.svg" alt=""></div>
@@ -65,4 +66,37 @@
 <div class="toolbar"><button id="ttsSpeak" class="primary">▶ Speak / generate</button><button id="ttsStop">■ Stop voice</button><button id="ttsDownload" disabled>↓ Download audio</button><button id="ttsShare" disabled>Share audio</button><button id="ttsAdd" disabled>Add to timeline</button><button id="ttsProduction" disabled>Send to production</button></div>
 <p id="ttsStatus" class="hint" role="status" aria-live="polite">Loading device voices…</p>
 </section>
-<footer>Soundscape Lab <span>·</span> Creator workspace</footer></main></div><script src="app.js"></script><script src="voice.js"></script><script src="studio-dsp.js"></script><script src="audio-tools.js"></script><script src="shell.js"></script></body></html>
+<section class="panel creator-panel" data-view="creator" hidden>
+<div class="heading"><div><div class="eyebrow">CREATOR STORE</div><h2>Creator plans</h2></div></div>
+<p class="hint">The local studio stays free. Explore original sound effects and optional hosted services.</p>
+<div class="creator-grid">
+  <article class="overview-card"><h3>Creator Pack</h3><p>24 original WAV effects for personal and commercial productions.</p><strong id="pricePack">$9.99 one-time · suggested</strong><button id="buyPack" class="primary" disabled>Get Creator Pack</button><a id="packStoreLink" hidden rel="noopener noreferrer" target="_blank">Buy on Gumroad ↗</a></article>
+  <article class="overview-card"><h3>Cloud Pro</h3><p>10 cloud projects and 50,000 narration characters per month.</p><strong id="pricePro">$5.99/month · suggested</strong><button id="buyPro" class="primary" disabled>Subscribe to Pro</button></article>
+  <article class="overview-card"><h3>Studio</h3><p>100 cloud projects and 200,000 narration characters per month.</p><strong id="priceStudio">$14.99/month · suggested</strong><button id="buyStudio" class="primary" disabled>Subscribe to Studio</button></article>
+</div>
+<p id="commerceStatus" class="hint" role="status">Checking store availability…</p>
+<p class="hint"><a href="privacy.html">Privacy</a> · <a href="terms.html">Purchase terms</a> <a id="commerceSupport" hidden>Contact support</a></p>
+<h3>Preview the pack</h3>
+<div class="creator-previews">
+<label>UI cue<audio controls preload="none" src="preview-ui.wav"></audio></label>
+<label>Energy sweep<audio controls preload="none" src="preview-sweep.wav"></audio></label>
+<label>Impact<audio controls preload="none" src="preview-impact.wav"></audio></label>
+</div>
+<div id="commerceAccount" hidden>
+  <h3>Creator account</h3>
+  <form id="commerceLogin"><label>Email<input id="commerceEmail" type="email" autocomplete="email" required></label><button type="submit">Email sign-in link</button></form>
+  <div id="commerceSignedIn" hidden>
+    <p id="commerceIdentity"></p>
+    <div class="toolbar"><button id="commercePortal">Manage billing</button><button id="commerceLogout">Sign out</button><button id="commerceDelete">Delete account</button><a id="commerceDownload" hidden href="./api/commerce/pack">Download Creator Pack</a></div>
+    <div id="cloudTools" hidden>
+      <h3>Cloud projects</h3><p class="hint">Projects are uploaded only when you choose Save to cloud. Each upload is limited to 1.5 MB.</p>
+      <div class="toolbar"><input id="cloudName" maxlength="80" placeholder="Project name"><button id="cloudSave">Save current production project</button><button id="cloudRefresh">Refresh list</button></div>
+      <div id="cloudProjects"></div>
+      <h3>Hosted narration</h3><p class="hint">Text is sent to the hosted voice service when you generate audio.</p>
+      <label>Voice<select id="cloudVoice"><option value="af_heart">English · Heart</option><option value="am_adam">English · Adam</option><option value="bf_emma">British English · Emma</option><option value="ef_dora">Spanish · Dora</option><option value="ff_siwis">French · Siwis</option><option value="hf_alpha">Hindi · Alpha</option><option value="jf_alpha">Japanese · Alpha</option><option value="pf_dora">Portuguese · Dora</option><option value="zf_xiaobei">Chinese · Xiaobei</option><option value="if_sara">Italian · Sara</option></select></label>
+      <label>Narration<textarea id="cloudText" maxlength="2000" rows="4"></textarea></label><button id="cloudGenerate">Generate WAV</button>
+    </div>
+  </div>
+</div>
+</section>
+<footer>Soundscape Lab <span>·</span> Creator workspace</footer></main></div><script src="app.js"></script><script src="voice.js"></script><script src="studio-dsp.js"></script><script src="audio-tools.js"></script><script src="shell.js"></script><script src="commerce.js"></script></body></html>

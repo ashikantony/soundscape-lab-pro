@@ -1,7 +1,7 @@
-const CACHE = "soundscape-studio-v2";
+const CACHE = "soundscape-studio-v3";
 const SHELL = ["./", "./index.html", "./style.css", "./theme.css", "./app.js",
   "./voice.js", "./audio-tools.js", "./shell.js", "./icon.svg", "./hero-art.svg",
-  "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./studio-dsp.js"];
+  "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./studio-dsp.js", "./commerce.js", "./login.html", "./privacy.html", "./terms.html"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });

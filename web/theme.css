@@ -144,3 +144,10 @@ body[data-theme="retro"] .rail-brand img {filter:sepia(.4) hue-rotate(300deg)}
 #privacyDialog {max-width:min(520px,90vw);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);padding:24px;box-shadow:var(--shadow)}
 #privacyDialog::backdrop {background:#10152088}
 #privacyOpen {margin:10px 0 0 10px;font-size:12px}
+.creator-grid,.creator-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}
+.creator-grid .overview-card{display:flex;flex-direction:column;gap:10px}
+.creator-previews audio{width:100%;margin-top:8px}
+.creator-panel label{display:block}
+.creator-panel input,.creator-panel textarea,.creator-panel select{max-width:100%}
+.creator-panel h3{margin-top:20px}
+.login-page{max-width:520px;margin:8vh auto;padding:28px}

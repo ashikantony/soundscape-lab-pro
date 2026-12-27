@@ -16,6 +16,7 @@
 [Getting started](#run-from-source) ·
 [Screenshots](#screenshots) ·
 [Deployments](#deployments) ·
+[Monetization](docs/MONETIZATION.md) ·
 [Device builds](#device-builds) ·
 [About me](#about-me) ·
 [Project scope](#scope)
@@ -50,6 +51,7 @@ A local-first audio workspace for sound design, narration and multitrack product
 | --- | --- |
 | [web](web/) | Browser studio and PWA assets |
 | [backend](backend/) | Local voice server and Python requirements |
+| [commerce](commerce/) | Optional hosted billing, accounts and narration adapter |
 | [desktop](desktop/) | Desktop launchers and packaging |
 | [mobile](mobile/) | Android and iOS projects |
 | [docs](docs/) | Platform guides, screenshots and project documentation |

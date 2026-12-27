@@ -51,8 +51,9 @@ FILES = {"/": "index.html", "/index.html": "index.html", "/style.css": "style.cs
          "/app.js": "app.js", "/voice.js": "voice.js", "/audio-tools.js": "audio-tools.js"}
 FILES.update({"/" + name: name for name in (
     "theme.css", "shell.js", "icon.svg", "hero-art.svg", "manifest.webmanifest",
-    "sw.js", "icon-192.png", "icon-512.png", "studio-dsp.js")})
-MIME = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
+    "sw.js", "icon-192.png", "icon-512.png", "studio-dsp.js", "commerce.js", "login.html",
+    "preview-ui.wav", "preview-sweep.wav", "preview-impact.wav", "privacy.html", "terms.html")})
+MIME = {".wav": "audio/wav", ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
         ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml",
         ".png": "image/png", ".webmanifest": "application/manifest+json"}
 

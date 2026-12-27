@@ -20,6 +20,11 @@ mobile/android/.gradle/
 mobile/android/local.properties
 mobile/android/**/build/
 mobile/ios/App/Pods/
+commerce/node_modules/
+commerce/.wrangler/
+/.wrangler/
+commerce/.dev.vars*
+commerce/wrangler.local.jsonc
 desktop/portable/web/
 
 # Local builds and private credentials

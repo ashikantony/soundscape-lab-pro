@@ -529,7 +529,7 @@
     for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
     return btoa(binary);
   }
-  el("dawSave").onclick=guarded(async()=>{
+  async function exportProject(){
     const estimate=tracks.flatMap(t=>t.clips).reduce((n,c)=>n+c.buffer.length*c.buffer.numberOfChannels*4*4/3+1000,0);
     if(estimate>240000000)throw Error("Project is too large to save as JSON. Export a mix or shorten the clips.");
     const saved=[];
@@ -538,15 +538,14 @@
       for(const c of t.clips)clips.push({name:c.name,start:c.start,audio:await encodeBuffer(c.buffer)});
       saved.push({name:t.name,volume:t.volume,pan:t.pan,mute:t.mute,solo:t.solo,automation:t.automation||[],clips});
     }
-    download(new Blob([JSON.stringify({version:1,tracks:saved,beat:steps,bpm:tempo(),notes,master:el("masterPreset").value,wave:el("synthWave").value,vibrato:Number(el("synthVibrato").value)})],{type:"application/json"}),"soundscape-production.json");
+    return {version:1,tracks:saved,beat:steps,bpm:tempo(),notes,master:el("masterPreset").value,wave:el("synthWave").value,vibrato:Number(el("synthVibrato").value)};
+  }
+  el("dawSave").onclick=guarded(async()=>{
+    download(new Blob([JSON.stringify(await exportProject())],{type:"application/json"}),"soundscape-production.json");
     msg("Project saved with embedded audio.");
   });
   el("dawLoad").onclick=()=>el("dawProject").click();
-  el("dawProject").onchange=guarded(async()=>{
-    try{
-      const f=el("dawProject").files[0];if(!f)return;
-      if(f.size>250000000)throw Error("Project file must be under 250 MB.");
-      const p=JSON.parse(await f.text());
+  async function restoreProject(p){
       if(p.version!==1||!Array.isArray(p.tracks)||p.tracks.length>MAX_TRACKS)throw Error("Invalid project.");
       const loaded=[];
       for(const t of p.tracks){
@@ -576,8 +575,15 @@
       if(Number.isFinite(p.vibrato))el("synthVibrato").value=Math.max(0,Math.min(100,p.vibrato));
       el("vibratoValue").textContent=el("synthVibrato").value+"%";renderPiano();
       renderBeat();msg("Project loaded.");
+  }
+  el("dawProject").onchange=guarded(async()=>{
+    try{
+      const f=el("dawProject").files[0];if(!f)return;
+      if(f.size>250000000)throw Error("Project file must be under 250 MB.");
+      await restoreProject(JSON.parse(await f.text()));
     }finally{el("dawProject").value=""}
   });
+  window.soundscapeProjects={export:exportProject,load:async p=>{await restoreProject(p);render()}};
   const drumNames=["Kick","Snare","Hat","Clap"];
   let steps=drumNames.map(()=>Array(16).fill(false));
   function tempo(){return Math.max(40,Math.min(240,Number(el("bpm").value)||100))}

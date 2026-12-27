@@ -10,7 +10,8 @@ new=root/"SoundscapeLab-Pro-Windows.zip"
 prefix="SoundscapeLab-Studio/"
 assets=["index.html","style.css","theme.css","app.js","voice.js","audio-tools.js",
         "studio-dsp.js","shell.js","sw.js","manifest.webmanifest","icon.svg",
-        "hero-art.svg","icon-192.png","icon-512.png","local-voice-server.py"]
+        "hero-art.svg","icon-192.png","icon-512.png","commerce.js","login.html",
+        "preview-ui.wav","preview-sweep.wav","preview-impact.wav","privacy.html","terms.html","local-voice-server.py"]
 def asset_source(name):
     return root / ("backend" if name == "local-voice-server.py" else "web") / name
 
