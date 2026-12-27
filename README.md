@@ -113,6 +113,7 @@ The web studio deploys automatically when changes reach `main`. Kokoro speech re
 ## Releases and downloads
 
 Download platform packages from [GitHub Releases](https://github.com/ashikantony/soundscape-lab-pro/releases).
+Browse the [v1.0.0 download folders](downloads/v1.0.0/README.md) for platform-specific links and installation notes.
 The v1.0.0 release includes Windows x64, macOS Intel and Apple silicon, Linux x64 and ARM64, an Android testing APK, a Google Play upload bundle, web files and source.
 See the release notes and [platform instructions](PLATFORMS.md) for installation and signing limitations.
 
