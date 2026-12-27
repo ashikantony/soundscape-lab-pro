@@ -1,0 +1,12 @@
+kokoro>=0.9.4,<1
+torch==2.5.1
+transformers==4.46.3
+soundfile
+numpy
+misaki[zh]
+# Windows-friendly OpenJTalk wheel, provides the pyopenjtalk module.
+pyopenjtalk-plus
+fugashi
+unidic-lite
+jaconv
+mojimoji

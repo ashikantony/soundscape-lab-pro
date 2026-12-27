@@ -1,0 +1,22 @@
+{
+  "name": "soundscape-lab-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build-web.cjs",
+    "sync": "npm run build && cap sync",
+    "android": "npm run build && cap open android",
+    "ios": "npm run build && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "9.2.1",
+    "@capacitor/share": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1",
+    "esbuild": "^0.28.2"
+  }
+}
